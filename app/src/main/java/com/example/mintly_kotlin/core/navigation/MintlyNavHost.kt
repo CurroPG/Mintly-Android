@@ -51,11 +51,8 @@ fun MintlyNavHost(
                 toRegister = { controller.navigate(Route.Register) }
             )
         }
-        composable<Route.Login> {
-            LoginScreen(
-                onLoginSuccess = { controller.navigate(Route.Home) },
-                toRegister = { controller.navigate(Route.Register) }
-            )
+        composable<Route.Register> {
+            RegisterScreen(toHome = { controller.popBackStack() })
         }
         composable<Route.Game> {
             GameScreen(toHome = { controller.popBackStack() })
