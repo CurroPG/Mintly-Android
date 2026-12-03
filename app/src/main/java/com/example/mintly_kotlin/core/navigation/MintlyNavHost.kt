@@ -11,10 +11,14 @@ import com.example.mintly_kotlin.features.game.GameScreen
 import com.example.mintly_kotlin.features.home.HomeScreen
 import com.example.mintly_kotlin.features.register.RegisterScreen
 import com.example.mintly_kotlin.features.shop.ShopScreen
+import com.example.mintly_kotlin.features.login.LoginScreen
 
 @Composable
-fun MintlyNavHost(controller: NavHostController = rememberNavController()) {
-    NavHost(navController = controller, startDestination = Route.Home) {
+fun MintlyNavHost(
+    startDestination: Route,
+    controller: NavHostController = rememberNavController()
+    ) {
+    NavHost(navController = controller, startDestination = startDestination) {
         composable<Route.Home> {
             HomeScreen(
                 toCardCollection = { controller.navigate(Route.CardCollection) },
@@ -37,8 +41,21 @@ fun MintlyNavHost(controller: NavHostController = rememberNavController()) {
         composable<Route.Cart> {
             CartScreen(toHome = { controller.popBackStack() })
         }
-        composable<Route.Register> {
-            RegisterScreen(toHome = { controller.popBackStack() })
+        composable<Route.Login> {
+            LoginScreen(
+                onLoginSuccess = {
+                    controller.navigate(Route.Home) {
+                        popUpTo<Route.Login> { inclusive = true }
+                    }
+                },
+                toRegister = { controller.navigate(Route.Register) }
+            )
+        }
+        composable<Route.Login> {
+            LoginScreen(
+                onLoginSuccess = { controller.navigate(Route.Home) },
+                toRegister = { controller.navigate(Route.Register) }
+            )
         }
         composable<Route.Game> {
             GameScreen(toHome = { controller.popBackStack() })

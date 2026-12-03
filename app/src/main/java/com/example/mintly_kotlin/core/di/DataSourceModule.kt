@@ -1,9 +1,13 @@
 package com.example.mintly_kotlin.core.di
 
+import com.example.mintly_kotlin.data.local.AuthDataStore
+import com.example.mintly_kotlin.data.local.AuthLocalDatasource
 import com.example.mintly_kotlin.data.local.CartLocalDatasource
 import com.example.mintly_kotlin.data.local.CartRoomDatasource
 import com.example.mintly_kotlin.data.local.CatalogLocalDatasource
 import com.example.mintly_kotlin.data.local.CatalogRoomDatasource
+import com.example.mintly_kotlin.data.remote.AuthRemoteDatasource
+import com.example.mintly_kotlin.data.remote.AuthRetrofitDatasource
 import com.example.mintly_kotlin.data.remote.CatalogRemoteDatasource
 import com.example.mintly_kotlin.data.remote.CatalogRetrofitDatasource
 import dagger.Binds
@@ -33,4 +37,16 @@ abstract class DataSourceModule {
     abstract fun bindCartLocalDatasource(
         impl: CartRoomDatasource
     ): CartLocalDatasource
+
+    @Binds
+    @Singleton
+    abstract fun bindAuthRemoteDatasource(
+        impl: AuthRetrofitDatasource
+    ): AuthRemoteDatasource
+
+    @Binds
+    @Singleton
+    abstract fun bindAuthLocalDatasource(
+        impl: AuthDataStore
+    ): AuthLocalDatasource
 }
