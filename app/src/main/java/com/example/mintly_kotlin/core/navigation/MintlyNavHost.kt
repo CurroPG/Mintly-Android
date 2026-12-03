@@ -11,6 +11,7 @@ import com.example.mintly_kotlin.features.game.GameScreen
 import com.example.mintly_kotlin.features.home.HomeScreen
 import com.example.mintly_kotlin.features.register.RegisterScreen
 import com.example.mintly_kotlin.features.shop.ShopScreen
+import com.example.mintly_kotlin.features.login.LoginScreen
 
 @Composable
 fun MintlyNavHost(controller: NavHostController = rememberNavController()) {
@@ -39,6 +40,12 @@ fun MintlyNavHost(controller: NavHostController = rememberNavController()) {
         }
         composable<Route.Register> {
             RegisterScreen(toHome = { controller.popBackStack() })
+        }
+        composable<Route.Login> {
+            LoginScreen(
+                onLoginSuccess = { controller.navigate(Route.Home) },
+                toRegister = { controller.navigate(Route.Register) }
+            )
         }
         composable<Route.Game> {
             GameScreen(toHome = { controller.popBackStack() })
