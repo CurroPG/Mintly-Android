@@ -21,5 +21,8 @@ sealed interface Route{
 
     @Serializable
     object Game: Route
+
+    @Serializable
+    object Camera: Route
 }
 
