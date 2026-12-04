@@ -86,4 +86,9 @@
     <string name="login_error_credentials">Incorrect email or password</string>
     <string name="login_error_connection">Can\'t connect to the server. Try again later</string>
 
+    <!-- Camera -->
+    <string name="take_photo">Take photo</string>
+    <string name="photo_saved">Photo saved</string>
+    <string name="photo_error">Could not save the photo</string>
+
 </resources>
