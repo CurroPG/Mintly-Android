@@ -5,16 +5,15 @@ import javax.inject.Inject
 
 class CatalogRetrofitDatasource @Inject constructor(
     private val api: MintlyApi
-): CatalogRemoteDatasource {
+) : CatalogRemoteDatasource {
 
-    override suspend fun readAllCards(): List<CardDto> {
-        val response = api.readAllCards()
+    override suspend fun readCardsPage(page: Int, limit: Int): CardsPageDto {
+        val response = api.readCardsPage(page, limit)
 
         if (!response.isSuccessful) {
             throw IOException("El backend respondió ${response.code()} al pedir las cartas")
         }
 
-        val cards = response.body() ?: emptyList()
-        return cards
+        return response.body() ?: throw IOException("El backend devolvió una respuesta vacía")
     }
 }

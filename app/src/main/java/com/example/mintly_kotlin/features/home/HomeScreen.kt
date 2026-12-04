@@ -56,6 +56,8 @@ import android.Manifest
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.LaunchedEffect
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -108,7 +110,12 @@ fun HomeScreen(
                 }
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        items(state.cardList, key = { it.id }) { card ->
+                        itemsIndexed(state.cardList, key = { _, card -> card.id }) { index, card ->
+                            if (index >= state.cardList.size - 3) {
+                                LaunchedEffect(state.cardList.size) {
+                                    viewModel.loadNextPage()
+                                }
+                            }
                             CardItem(
                                 card = card,
                                 onClick = {},

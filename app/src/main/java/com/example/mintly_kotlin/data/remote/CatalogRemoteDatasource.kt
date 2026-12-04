@@ -1,6 +1,6 @@
 package com.example.mintly_kotlin.data.remote
 
-interface CatalogRemoteDatasource{
+interface CatalogRemoteDatasource {
 
-    suspend fun readAllCards(): List<CardDto>
+    suspend fun readCardsPage(page: Int, limit: Int): CardsPageDto
 }

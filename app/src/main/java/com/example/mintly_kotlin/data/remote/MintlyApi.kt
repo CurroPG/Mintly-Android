@@ -10,9 +10,11 @@ import retrofit2.http.Query
 interface MintlyApi {
 
     @GET("api/cards")
-    suspend fun readAllCards(
+    suspend fun readCardsPage(
+        @Query("page") page: Int,
+        @Query("limit") limit: Int,
         @Query("q") query: String? = null
-    ): Response<List<CardDto>>
+    ): Response<CardsPageDto>
 
     @GET("api/cards/{id}")
     suspend fun readCardById(
