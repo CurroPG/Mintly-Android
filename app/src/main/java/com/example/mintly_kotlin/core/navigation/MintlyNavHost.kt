@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.mintly_kotlin.features.camera.CameraScreen
 import com.example.mintly_kotlin.features.cart.CartScreen
 import com.example.mintly_kotlin.features.collection.CollectionScreen
 import com.example.mintly_kotlin.features.game.GameScreen
@@ -25,7 +26,8 @@ fun MintlyNavHost(
                 toShop = { controller.navigate(Route.Shop) },
                 toCart = { controller.navigate(Route.Cart) },
                 toRegister = { controller.navigate(Route.Register) },
-                toGame = { controller.navigate(Route.Game) }
+                toGame = { controller.navigate(Route.Game) },
+                toCamera = { controller.navigate(Route.Camera) }
             )
         }
         composable<Route.CardCollection> {
@@ -56,6 +58,9 @@ fun MintlyNavHost(
         }
         composable<Route.Game> {
             GameScreen(toHome = { controller.popBackStack() })
+        }
+        composable<Route.Camera> {
+            CameraScreen(onBack = { controller.popBackStack() })
         }
     }
 }
