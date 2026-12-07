@@ -42,7 +42,7 @@ class CollectionViewModel @Inject constructor(private val repository: CatalogRep
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, isOffline = false)
             try {
-                repository.refresh()
+                repository.loadPage(1)
             } catch (e: IOException) {
                 _state.value = _state.value.copy(isOffline = true)
             } finally {

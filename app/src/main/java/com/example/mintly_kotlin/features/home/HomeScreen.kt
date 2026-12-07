@@ -52,7 +52,14 @@ import com.example.mintly_kotlin.core.ui.components.MintlyBottomBar
 import com.example.mintly_kotlin.core.ui.components.ProductPairRow
 import com.example.mintly_kotlin.core.ui.components.SectionHeader
 import com.example.mintly_kotlin.data.SampleData
+import android.Manifest
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.isGranted
+import com.google.accompanist.permissions.rememberPermissionState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.LaunchedEffect
 
+@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun HomeScreen(
     toCardCollection: () -> Unit,
@@ -60,9 +67,11 @@ fun HomeScreen(
     toCart: () -> Unit,
     toRegister: () -> Unit,
     toGame: () -> Unit,
+    toCamera: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val cameraPermissionState = rememberPermissionState(Manifest.permission.CAMERA)
 
     Scaffold { innerPadding ->
         Box(
@@ -101,7 +110,12 @@ fun HomeScreen(
                 }
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        items(state.cardList, key = { it.id }) { card ->
+                        itemsIndexed(state.cardList, key = { _, card -> card.id }) { index, card ->
+                            if (index >= state.cardList.size - 3) {
+                                LaunchedEffect(state.cardList.size) {
+                                    viewModel.loadNextPage()
+                                }
+                            }
                             CardItem(
                                 card = card,
                                 onClick = {},
@@ -130,7 +144,13 @@ fun HomeScreen(
                 cartCount = SampleData.cartItems.size,
                 onCartClick = toCart,
                 onPlayClick = toGame,
-                onCameraClick = {},
+                onCameraClick = {
+                    if (cameraPermissionState.status.isGranted) {
+                        toCamera()
+                    } else {
+                        cameraPermissionState.launchPermissionRequest()
+                    }
+                },
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         }

@@ -15,7 +15,8 @@ import javax.inject.Inject
 data class HomeScreenState (
     val cardList: List<Card> = emptyList(),
     val isLoading: Boolean = false,
-    val isOffline: Boolean = false
+    val isOffline: Boolean = false,
+    val canLoadMore: Boolean = true
 )
 
 @HiltViewModel
@@ -24,20 +25,26 @@ class HomeViewModel @Inject constructor(private val repository: CatalogRepositor
     val state: StateFlow<HomeScreenState>
         get() = _state.asStateFlow()
 
+    private var nextPage = 1
+
     init {
         viewModelScope.launch {
             repository.observeCards().collect { cards ->
                 _state.value = _state.value.copy(cardList = cards)
             }
         }
-        refresh()
+        loadNextPage()
     }
 
-    fun refresh() {
+    fun loadNextPage() {
+        if (_state.value.isLoading || !_state.value.canLoadMore) return
+
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, isOffline = false)
             try {
-                repository.refresh()
+                val hasMore = repository.loadPage(nextPage)
+                nextPage++
+                _state.value = _state.value.copy(canLoadMore = hasMore)
             } catch (e: IOException) {
                 _state.value = _state.value.copy(isOffline = true)
             } finally {

@@ -9,6 +9,8 @@ sealed interface Route{
     object Shop: Route
 
     @Serializable
+    object Login: Route
+    @Serializable
     object Register: Route
 
     @Serializable
@@ -19,5 +21,8 @@ sealed interface Route{
 
     @Serializable
     object Game: Route
+
+    @Serializable
+    object Camera: Route
 }
 

@@ -28,7 +28,7 @@
     <string name="battle">Battle!</string>
     <string name="rank_elite">ELITE</string>
     <string name="points">%1$d / %2$d pts</string>
-    <string name="offline_notice">No conection. Showing offline data</string>
+    <string name="offline_notice">No connection. Showing offline data</string>
 
     <!-- Collection -->
     <string name="my_collection">My Collection</string>
@@ -76,4 +76,19 @@
     <string name="or_continue_with">Or continue with</string>
     <string name="continue_with_google">Continue with Google</string>
     <string name="already_have_account">Already have an account? Sign in</string>
+
+    <!-- Login -->
+    <string name="sign_in">Sign in</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to see your collection</string>
+    <string name="login_password_hint">Your password</string>
+    <string name="no_account">Don\'t have an account? Create one</string>
+    <string name="login_error_credentials">Incorrect email or password</string>
+    <string name="login_error_connection">Can\'t connect to the server. Try again later</string>
+
+    <!-- Camera -->
+    <string name="take_photo">Take photo</string>
+    <string name="photo_saved">Photo saved</string>
+    <string name="photo_error">Could not save the photo</string>
+
 </resources>
