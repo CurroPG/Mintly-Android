@@ -76,6 +76,9 @@
     <string name="or_continue_with">Or continue with</string>
     <string name="continue_with_google">Continue with Google</string>
     <string name="already_have_account">Already have an account? Sign in</string>
+    <string name="register_error_email_taken">This email is already registered</string>
+    <string name="register_error_invalid_data">Check the data. The name needs at least 3 characters and the password at least 8</string>
+    <string name="register_error_connection">Can\'t connect to the server. Try again later</string>
 
     <!-- Login -->
     <string name="sign_in">Sign in</string>
