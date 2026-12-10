@@ -5,14 +5,17 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -28,10 +31,16 @@ import com.example.mintly_kotlin.core.ui.components.MintlyTopBar
 @Composable
 fun RegisterScreen(
     toHome: () -> Unit,
+    onRegistered: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel()
 ){
     val state by viewModel.state.collectAsStateWithLifecycle()
 
+    LaunchedEffect(state.registered) {
+        if (state.registered) {
+            onRegistered()
+        }
+    }
     Scaffold(
         topBar = {
             MintlyTopBar(
@@ -80,13 +89,29 @@ fun RegisterScreen(
                 )
             }
             item {
+                state.errorMessage?.let { message ->
+                    Text(
+                        text = stringResource(message),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+            item {
                 Button(
-                    onClick = {},
-                    enabled = state.isValidTheCreation,
+                    onClick = viewModel::register,
+                    enabled = state.isValidTheCreation && !state.isLoading,
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = MaterialTheme.shapes.medium,
                 ) {
-                    Text(stringResource(R.string.create_account))
+                    if (state.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text(stringResource(R.string.create_account))
+                    }
                 }
             }
             item {

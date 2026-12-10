@@ -77,6 +77,9 @@
     <string name="or_continue_with">O continúa con</string>
     <string name="continue_with_google">Continuar con Google</string>
     <string name="already_have_account">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="register_error_email_taken">Este correo ya está registrado</string>
+    <string name="register_error_invalid_data">Revisa los datos. El nombre necesita al menos 3 caracteres y la contraseña al menos 8</string>
+    <string name="register_error_connection">No se puede conectar con el servidor. Inténtalo más tarde</string>
 
     <!-- Login -->
     <string name="sign_in">Iniciar sesión</string>
