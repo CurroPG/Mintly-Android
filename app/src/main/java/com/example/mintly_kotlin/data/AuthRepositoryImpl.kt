@@ -20,4 +20,9 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun logout() {
         local.clearToken()
     }
+
+    override suspend fun register(email: String, username: String, password: String) {
+        val token = remote.register(email, username, password)
+        local.saveToken(token)
+    }
 }
