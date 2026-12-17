@@ -15,7 +15,4 @@ interface CardDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(cards: List<CardEntity>)
 
-    @Query("DELETE FROM cards")
-    suspend fun deleteAll()
-
 }

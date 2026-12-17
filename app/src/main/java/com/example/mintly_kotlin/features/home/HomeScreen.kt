@@ -141,7 +141,6 @@ fun HomeScreen(
             }
 
             MintlyBottomBar(
-                cartCount = SampleData.cartItems.size,
                 onCartClick = toCart,
                 onPlayClick = toGame,
                 onCameraClick = {
