@@ -11,7 +11,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.CircularProgressIndicator
@@ -100,7 +101,7 @@ fun CollectionScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        stringResource(R.string.cards_count, state.cardList.size),
+                        stringResource(R.string.cards_count, state.items.size),
                         style = MaterialTheme.typography.labelLarge
                     )
                     Text(
@@ -110,8 +111,13 @@ fun CollectionScreen(
                     )
                 }
             }
-            items(state.cardList, key = { it.id }) { card ->
-                CardItem(card = card, onClick = {})
+            itemsIndexed(state.items, key = { _, item -> item.localId }) { index, item ->
+                if (index >= state.items.size - 3) {
+                    LaunchedEffect(state.items.size) {
+                        viewModel.loadNextPage()
+                    }
+                }
+                CardItem(card = item.card, onClick = {})
             }
         }
     }

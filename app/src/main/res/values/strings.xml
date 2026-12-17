@@ -94,4 +94,5 @@
     <string name="photo_saved">Photo saved</string>
     <string name="photo_error">Could not save the photo</string>
 
+    <string name="no_price">No price</string>
 </resources>
