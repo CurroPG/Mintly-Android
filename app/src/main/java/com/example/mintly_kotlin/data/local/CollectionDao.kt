@@ -20,4 +20,10 @@ interface CollectionDao {
 
     @Query("DELETE FROM collection_items WHERE pending = 0 AND remoteId NOT IN (:keepRemoteIds)")
     suspend fun deleteSyncedExcept(keepRemoteIds: List<Int>)
+
+    @Query("SELECT * FROM collection_items WHERE pending = 1 ORDER BY localId")
+    suspend fun pendingItems(): List<CollectionItemEntity>
+
+    @Query("DELETE FROM collection_items WHERE localId = :localId")
+    suspend fun deleteByLocalId(localId: Int)
 }

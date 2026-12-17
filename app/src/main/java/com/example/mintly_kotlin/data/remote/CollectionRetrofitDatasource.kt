@@ -11,7 +11,7 @@ class CollectionRetrofitDatasource @Inject constructor(
         val response = api.readCollectionPage(page, limit)
 
         if (!response.isSuccessful) {
-            throw IOException("El backend respondió ${response.code()} al pedir la colección")
+            throw ApiException(response.code(), "El backend respondió ${response.code()} al pedir la colección")
         }
 
         return response.body() ?: throw IOException("El backend devolvió una respuesta vacía")
@@ -21,7 +21,7 @@ class CollectionRetrofitDatasource @Inject constructor(
         val response = api.addCollectionItem(request)
 
         if (!response.isSuccessful) {
-            throw IOException("El backend respondió ${response.code()} al añadir la carta")
+            throw ApiException(response.code(), "El backend respondió ${response.code()} al añadir la carta")
         }
 
         return response.body() ?: throw IOException("El backend devolvió una respuesta vacía")
@@ -31,7 +31,7 @@ class CollectionRetrofitDatasource @Inject constructor(
         val response = api.updateCollectionItem(remoteId, request)
 
         if (!response.isSuccessful) {
-            throw IOException("El backend respondió ${response.code()} al cambiar la carta")
+            throw ApiException(response.code(), "El backend respondió ${response.code()} al cambiar la carta")
         }
 
         return response.body() ?: throw IOException("El backend devolvió una respuesta vacía")
@@ -41,7 +41,7 @@ class CollectionRetrofitDatasource @Inject constructor(
         val response = api.deleteCollectionItem(remoteId)
 
         if (!response.isSuccessful && response.code() != 404) {
-            throw IOException("El backend respondió ${response.code()} al borrar la carta")
+            throw ApiException(response.code(), "El backend respondió ${response.code()} al borrar la carta")
         }
     }
 }
