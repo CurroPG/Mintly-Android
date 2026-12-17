@@ -22,7 +22,6 @@ import com.example.mintly_kotlin.R
 import com.example.mintly_kotlin.core.ui.components.MintlyBottomBar
 import com.example.mintly_kotlin.core.ui.components.ProductCard
 import com.example.mintly_kotlin.core.ui.components.SearchField
-import com.example.mintly_kotlin.data.SampleData
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -30,6 +29,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.mintly_kotlin.core.ui.components.MintlyTopBar
 
 @Composable
 fun ShopScreen(
@@ -48,6 +48,12 @@ fun ShopScreen(
     )
 
     Scaffold(
+        topBar = {
+            MintlyTopBar(
+                title = stringResource(R.string.shop),
+                onBack = toHome
+            )
+        },
         bottomBar = {
             MintlyBottomBar(
                 onCartClick = toCart,
