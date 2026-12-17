@@ -79,7 +79,7 @@ fun CardItem(
                 }
             } else {
                 Text(
-                    card.price.toEuros(),
+                    card.price?.toEuros() ?: stringResource(R.string.no_price),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )

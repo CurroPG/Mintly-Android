@@ -6,6 +6,8 @@ import com.example.mintly_kotlin.data.CartLocalRepository
 import com.example.mintly_kotlin.data.CartRepository
 import com.example.mintly_kotlin.data.CatalogRepository
 import com.example.mintly_kotlin.data.CatalogRepositoryImpl
+import com.example.mintly_kotlin.data.CollectionRepository
+import com.example.mintly_kotlin.data.CollectionRepositoryImpl
 import com.example.mintly_kotlin.data.SettingsRepository
 import com.example.mintly_kotlin.data.SettingsRepositoryImpl
 import dagger.Binds
@@ -29,6 +31,12 @@ abstract class RepositoryModule {
     abstract fun bindCatalogRepository(
         impl: CatalogRepositoryImpl
     ): CatalogRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCollectionRepository(
+        impl: CollectionRepositoryImpl
+    ): CollectionRepository
 
     @Binds
     @Singleton
