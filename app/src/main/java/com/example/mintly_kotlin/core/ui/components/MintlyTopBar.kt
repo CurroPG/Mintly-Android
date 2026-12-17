@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.outlined.ShoppingCart
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,22 +59,3 @@ fun MintlyTopBar(
         )
     )
 }
-
-// para que cuando haya algo en el carrito salga el circulito
-@Composable
-fun CartBadgeIcon(count: Int, onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
-        BadgedBox(
-            badge = {
-                if (count > 0) {
-                    Badge(containerColor = MaterialTheme.colorScheme.primary) {
-                        Text("$count")
-                    }
-                }
-            }
-        ) {
-            Icon(Icons.Outlined.ShoppingCart, contentDescription = stringResource(R.string.cart))
-        }
-    }
-}
-// contentDescription es como el label de html, es para que pueda leerlo en modo ciego

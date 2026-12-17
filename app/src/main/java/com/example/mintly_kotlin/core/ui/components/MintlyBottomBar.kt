@@ -13,15 +13,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.ShoppingCart
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,7 +31,6 @@ import com.example.mintly_kotlin.R
 // la barra de abajo donde va el carrito, la camara y la pokeball
 @Composable
 fun MintlyBottomBar(
-    cartCount: Int,
     onCartClick: () -> Unit,
     onPlayClick: () -> Unit,
     onCameraClick: () -> Unit,
@@ -67,17 +63,7 @@ fun MintlyBottomBar(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 FilledIconButton(onClick = onCartClick, colors = buttonColors) {
-                    BadgedBox(
-                        badge = {
-                            if (cartCount > 0) {
-                                Badge(containerColor = MaterialTheme.colorScheme.primary) {
-                                    Text("$cartCount")
-                                }
-                            }
-                        }
-                    ) {
                         Icon(Icons.Outlined.ShoppingCart, contentDescription = stringResource(R.string.cart))
-                    }
                 }
                 FilledIconButton(onClick = onCameraClick, colors = buttonColors) {
                     Icon(Icons.Outlined.CameraAlt, contentDescription = stringResource(R.string.scan_card))

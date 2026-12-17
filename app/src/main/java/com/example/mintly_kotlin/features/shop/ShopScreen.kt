@@ -19,9 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.mintly_kotlin.R
-import com.example.mintly_kotlin.core.ui.components.CartBadgeIcon
 import com.example.mintly_kotlin.core.ui.components.MintlyBottomBar
-import com.example.mintly_kotlin.core.ui.components.MintlyTopBar
 import com.example.mintly_kotlin.core.ui.components.ProductCard
 import com.example.mintly_kotlin.core.ui.components.SearchField
 import com.example.mintly_kotlin.data.SampleData
@@ -50,18 +48,8 @@ fun ShopScreen(
     )
 
     Scaffold(
-        topBar = {
-            MintlyTopBar(
-                title = stringResource(R.string.shop),
-                onBack = toHome,
-                actions = {
-                    CartBadgeIcon(count = SampleData.cartItems.size, onClick = toCart)
-                }
-            )
-        },
         bottomBar = {
             MintlyBottomBar(
-                cartCount = SampleData.cartItems.size,
                 onCartClick = toCart,
                 onPlayClick = toGame,
                 onCameraClick = {}
