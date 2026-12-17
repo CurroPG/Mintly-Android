@@ -22,4 +22,12 @@ class CollectionRoomDatasource @Inject constructor(
     override suspend fun deleteSyncedExcept(keepRemoteIds: List<Int>) {
         collectionDao.deleteSyncedExcept(keepRemoteIds)
     }
+
+    override suspend fun pendingItems(): List<CollectionItemEntity> {
+        return collectionDao.pendingItems()
+    }
+
+    override suspend fun deleteByLocalId(localId: Int) {
+        collectionDao.deleteByLocalId(localId)
+    }
 }
