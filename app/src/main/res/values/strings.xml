@@ -95,4 +95,14 @@
     <string name="photo_error">Could not save the photo</string>
 
     <string name="no_price">No price</string>
+
+    <!-- Card-Condition -->
+    <string name="condition_mint">Mint</string>
+    <string name="condition_near_mint">Near Mint</string>
+    <string name="condition_excellent">Excellent</string>
+    <string name="condition_good">Good</string>
+    <string name="condition_played">Played</string>
+    <string name="condition_poor">Poor</string>
+    <string name="add_one">Add one</string>
+    <string name="remove_one">Remove one</string>
 </resources>

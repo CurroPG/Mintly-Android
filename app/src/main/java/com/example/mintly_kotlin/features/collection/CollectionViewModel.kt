@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.io.IOException
 import javax.inject.Inject
+import com.example.mintly_kotlin.data.Card
+import com.example.mintly_kotlin.data.CardCondition
 
 data class CollectionScreenState (
     val text: String = "",
@@ -70,5 +72,40 @@ class CollectionViewModel @Inject constructor(private val repository: Collection
 
     fun changeText(newText: String) {
         _state.value = buildState(newText)
+    }
+
+    fun addCard(card: Card, quantity: Int, condition: String) {
+        viewModelScope.launch {
+            repository.addCard(card, quantity, condition)
+        }
+    }
+
+    fun updateItem(item: CollectionItem, quantity: Int, condition: String) {
+        viewModelScope.launch {
+            repository.updateItem(item.localId, quantity, condition)
+        }
+    }
+
+    fun removeItem(item: CollectionItem) {
+        viewModelScope.launch {
+            repository.removeItem(item.localId)
+        }
+    }
+
+    fun changeQuantity(item: CollectionItem, delta: Int) {
+        val newQuantity = item.quantity + delta
+        if (newQuantity < 1) return
+        updateItem(item, newQuantity, item.condition)
+    }
+
+    fun changeCondition(item: CollectionItem) {
+        val taken = allItems
+            .filter { it.card.id == item.card.id && it.localId != item.localId }
+            .map { it.condition }
+        val current = CardCondition.entries.indexOfFirst { it.name == item.condition }
+        val next = (1..CardCondition.entries.size)
+            .map { CardCondition.entries[(current + it) % CardCondition.entries.size] }
+            .firstOrNull { it.name !in taken } ?: return
+        updateItem(item, item.quantity, next.name)
     }
 }

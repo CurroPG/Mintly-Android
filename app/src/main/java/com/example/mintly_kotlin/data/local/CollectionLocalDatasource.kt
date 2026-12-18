@@ -15,4 +15,10 @@ interface CollectionLocalDatasource {
     suspend fun pendingItems(): List<CollectionItemEntity>
 
     suspend fun deleteByLocalId(localId: Int)
+
+    suspend fun updateItem(localId: Int, quantity: Int, condition: String)
+
+    suspend fun markDeleted(localId: Int)
+
+    suspend fun findByLocalId(localId: Int): CollectionItemEntity?
 }

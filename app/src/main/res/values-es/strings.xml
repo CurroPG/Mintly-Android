@@ -96,4 +96,14 @@
     <string name="photo_error">No se pudo guardar la foto</string>
 
     <string name="no_price">Sin precio</string>
+
+    <!-- Card-Condition -->
+    <string name="condition_mint">Perfecta</string>
+    <string name="condition_near_mint">Casi perfecta</string>
+    <string name="condition_excellent">Excelente</string>
+    <string name="condition_good">Buena</string>
+    <string name="condition_played">Jugada</string>
+    <string name="condition_poor">Mala</string>
+    <string name="add_one">Añadir una</string>
+    <string name="remove_one">Quitar una</string>
 </resources>

@@ -30,4 +30,16 @@ class CollectionRoomDatasource @Inject constructor(
     override suspend fun deleteByLocalId(localId: Int) {
         collectionDao.deleteByLocalId(localId)
     }
+
+    override suspend fun updateItem(localId: Int, quantity: Int, condition: String) {
+        collectionDao.updateItem(localId, quantity, condition)
+    }
+
+    override suspend fun markDeleted(localId: Int) {
+        collectionDao.markDeleted(localId)
+    }
+
+    override suspend fun findByLocalId(localId: Int): CollectionItemEntity? {
+        return collectionDao.findByLocalId(localId)
+    }
 }

@@ -9,4 +9,10 @@ interface CollectionRepository {
     suspend fun refresh(): Boolean
 
     suspend fun loadPage(page: Int): Boolean
+
+    suspend fun addCard(card: Card, quantity: Int, condition: String)
+
+    suspend fun updateItem(localId: Int, quantity: Int, condition: String)
+
+    suspend fun removeItem(localId: Int)
 }
