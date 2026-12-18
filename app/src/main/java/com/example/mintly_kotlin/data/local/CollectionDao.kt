@@ -26,4 +26,13 @@ interface CollectionDao {
 
     @Query("DELETE FROM collection_items WHERE localId = :localId")
     suspend fun deleteByLocalId(localId: Int)
+
+    @Query("UPDATE collection_items SET quantity = :quantity, condition = :condition, pending = 1 WHERE localId = :localId")
+    suspend fun updateItem(localId: Int, quantity: Int, condition: String)
+
+    @Query("UPDATE collection_items SET deleted = 1, pending = 1 WHERE localId = :localId")
+    suspend fun markDeleted(localId: Int)
+
+    @Query("SELECT * FROM collection_items WHERE localId = :localId")
+    suspend fun findByLocalId(localId: Int): CollectionItemEntity?
 }

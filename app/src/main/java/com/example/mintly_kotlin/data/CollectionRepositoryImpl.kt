@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
+import java.io.IOException
+import java.time.Instant
 
 class CollectionRepositoryImpl @Inject constructor(
     private val remote: CollectionRemoteDatasource,
@@ -52,6 +54,47 @@ class CollectionRepositoryImpl @Inject constructor(
         }
 
         return result.page * result.limit < result.total
+    }
+
+    override suspend fun addCard(card: Card, quantity: Int, condition: String) {
+        val entity = CollectionItemEntity(
+            quantity = quantity,
+            condition = condition,
+            addedAt = Instant.now().toString(),
+            cardId = card.id,
+            cardName = card.name,
+            cardImageUrl = card.imageUrl,
+            cardRarity = card.rarity,
+            cardMarketPrice = card.price,
+            pending = true
+        )
+        local.insertAll(listOf(entity))
+        trySync()
+    }
+
+    override suspend fun updateItem(localId: Int, quantity: Int, condition: String) {
+        local.updateItem(localId, quantity, condition)
+        trySync()
+    }
+
+    override suspend fun removeItem(localId: Int) {
+        val item = local.findByLocalId(localId) ?: return
+
+        if (item.remoteId == null) {
+            local.deleteByLocalId(localId)
+        } else {
+            local.markDeleted(localId)
+        }
+        trySync()
+    }
+
+    private suspend fun trySync() {
+        try {
+            syncMutex.withLock {
+                uploadPending()
+            }
+        } catch (e: IOException) {
+        }
     }
 
     private suspend fun uploadPending() {
