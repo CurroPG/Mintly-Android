@@ -1,7 +1,5 @@
 package com.example.mintly_kotlin.data.local
 
-import com.example.mintly_kotlin.data.CartItem
-import com.example.mintly_kotlin.data.Product
 import kotlinx.coroutines.flow.Flow
 
 interface CartLocalDatasource {

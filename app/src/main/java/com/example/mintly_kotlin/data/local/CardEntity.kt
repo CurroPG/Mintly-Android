@@ -22,7 +22,7 @@ fun CardEntity.toModel(): Card {
     return Card(
         id = this.id,
         name = this.name,
-        price = this.marketPrice ?: 0.0,
+        price = this.marketPrice,
         imageUrl = this.imageUrl,
         rarity = this.rarity ?: ""
     )

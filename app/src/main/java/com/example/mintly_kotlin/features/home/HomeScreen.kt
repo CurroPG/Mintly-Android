@@ -110,14 +110,14 @@ fun HomeScreen(
                 }
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        itemsIndexed(state.cardList, key = { _, card -> card.id }) { index, card ->
-                            if (index >= state.cardList.size - 3) {
-                                LaunchedEffect(state.cardList.size) {
+                        itemsIndexed(state.collection, key = { _, item -> item.localId }) { index, item ->
+                            if (index >= state.collection.size - 3) {
+                                LaunchedEffect(state.collection.size) {
                                     viewModel.loadNextPage()
                                 }
                             }
                             CardItem(
-                                card = card,
+                                card = item.card,
                                 onClick = {},
                                 modifier = Modifier.width(130.dp),
                                 showStats = true
@@ -141,7 +141,6 @@ fun HomeScreen(
             }
 
             MintlyBottomBar(
-                cartCount = SampleData.cartItems.size,
                 onCartClick = toCart,
                 onPlayClick = toGame,
                 onCameraClick = {

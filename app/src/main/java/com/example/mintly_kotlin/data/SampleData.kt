@@ -19,10 +19,4 @@ object SampleData {
         Product(9, "Mintly sleeves x60", "Accessories", 7.90, image = R.drawable.pikachu),
         Product(10, "9-pocket binder", "Accessories", 19.90, oldPrice = 24.90, image = R.drawable.charizard)
     )
-
-    val cartItems = listOf(
-        CartItem(Product(11, "Charizard ex", "Obsidian Flames", 42.90, image = R.drawable.charizard), 1),
-        CartItem(Product(12, "Mew ex", "Pokémon 151", 24.50, image = R.drawable.pikachu), 1),
-        CartItem(Product(13, "Gardevoir ex", "Paldean Fates", 18.90, image = R.drawable.pikachu), 1)
-    )
 }

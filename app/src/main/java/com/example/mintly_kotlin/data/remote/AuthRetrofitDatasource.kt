@@ -20,4 +20,21 @@ class AuthRetrofitDatasource @Inject constructor(
         val body = response.body() ?: throw IOException("El backend no devolvió el token")
         return body.token
     }
+
+    override suspend fun register(email: String, username: String, password: String): String {
+        val response = api.register(RegisterRequest(email, username, password))
+
+        if (response.code() == 409) {
+            throw EmailAlreadyRegisteredException()
+        }
+        if (response.code() == 400) {
+            throw InvalidRegisterDataException()
+        }
+        if (!response.isSuccessful) {
+            throw IOException("El backend respondió ${response.code()} al registrarse")
+        }
+
+        val body = response.body() ?: throw IOException("El backend no devolvió el token")
+        return body.token
+    }
 }

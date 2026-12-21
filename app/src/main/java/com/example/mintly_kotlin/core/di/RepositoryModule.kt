@@ -6,13 +6,10 @@ import com.example.mintly_kotlin.data.CartLocalRepository
 import com.example.mintly_kotlin.data.CartRepository
 import com.example.mintly_kotlin.data.CatalogRepository
 import com.example.mintly_kotlin.data.CatalogRepositoryImpl
+import com.example.mintly_kotlin.data.CollectionRepository
+import com.example.mintly_kotlin.data.CollectionRepositoryImpl
 import com.example.mintly_kotlin.data.SettingsRepository
 import com.example.mintly_kotlin.data.SettingsRepositoryImpl
-import com.example.mintly_kotlin.data.local.AuthDataStore
-import com.example.mintly_kotlin.data.local.SettingsDataStore
-import com.example.mintly_kotlin.data.local.SettingsDatasource
-import com.example.mintly_kotlin.data.remote.AuthRemoteDatasource
-import com.example.mintly_kotlin.data.remote.AuthRetrofitDatasource
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -37,15 +34,15 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindSettingsRepository(
-        impl: SettingsRepositoryImpl
-    ): SettingsRepository
+    abstract fun bindCollectionRepository(
+        impl: CollectionRepositoryImpl
+    ): CollectionRepository
 
     @Binds
     @Singleton
-    abstract fun bindSettingsDataSource(
-        impl: SettingsDataStore
-    ): SettingsDatasource
+    abstract fun bindSettingsRepository(
+        impl: SettingsRepositoryImpl
+    ): SettingsRepository
 
     @Binds
     @Singleton

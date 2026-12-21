@@ -21,11 +21,16 @@ object DatabaseModule{
     ): MintlyDatabase = Room.databaseBuilder<MintlyDatabase>(
             context = context,
             name = "mintly-db"
-        ).build()
+        )
+        .fallbackToDestructiveMigration(dropAllTables = true)
+        .build()
 
     @Provides
     fun providesCardDao(db: MintlyDatabase) = db.cardDao()
 
     @Provides
     fun providesCartDao(db: MintlyDatabase) = db.cartDao()
+
+    @Provides
+    fun providesCollectionDao(db: MintlyDatabase) = db.collectionDao()
 }

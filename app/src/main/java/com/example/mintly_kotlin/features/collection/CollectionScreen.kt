@@ -11,7 +11,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,6 +33,13 @@ import com.example.mintly_kotlin.core.ui.components.CardItem
 import com.example.mintly_kotlin.core.ui.components.MintlyTopBar
 import com.example.mintly_kotlin.core.ui.components.SearchField
 import com.example.mintly_kotlin.core.ui.components.toEuros
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
+import com.example.mintly_kotlin.data.CardCondition
+import com.example.mintly_kotlin.data.CollectionItem
 
 @Composable
 fun CollectionScreen(
@@ -100,7 +108,7 @@ fun CollectionScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        stringResource(R.string.cards_count, state.cardList.size),
+                        stringResource(R.string.cards_count, state.items.size),
                         style = MaterialTheme.typography.labelLarge
                     )
                     Text(
@@ -110,9 +118,73 @@ fun CollectionScreen(
                     )
                 }
             }
-            items(state.cardList, key = { it.id }) { card ->
-                CardItem(card = card, onClick = {})
+            itemsIndexed(state.items, key = { _, item -> item.localId }) { index, item ->
+                if (index >= state.items.size - 3) {
+                    LaunchedEffect(state.items.size) {
+                        viewModel.loadNextPage()
+                    }
+                }
+                Column {
+                    CardItem(card = item.card, onClick = {})
+                    CollectionItemControls(
+                        item = item,
+                        onLess = { viewModel.changeQuantity(item, -1) },
+                        onMore = { viewModel.changeQuantity(item, 1) },
+                        onCondition = { viewModel.changeCondition(item) },
+                        onRemove = { viewModel.removeItem(item) }
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun CollectionItemControls(
+    item: CollectionItem,
+    onLess: () -> Unit,
+    onMore: () -> Unit,
+    onCondition: () -> Unit,
+    onRemove: () -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onLess, enabled = item.quantity > 1) {
+                Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.remove_one))
+            }
+            Text("x${item.quantity}", style = MaterialTheme.typography.titleMedium)
+            IconButton(onClick = onMore) {
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_one))
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onCondition) {
+                Text(conditionLabel(item.condition))
+            }
+            TextButton(onClick = onRemove) {
+                Text(stringResource(R.string.remove))
+            }
+        }
+    }
+}
+
+@Composable
+private fun conditionLabel(condition: String): String {
+    return when (CardCondition.entries.firstOrNull { it.name == condition }) {
+        CardCondition.MINT -> stringResource(R.string.condition_mint)
+        CardCondition.NEAR_MINT -> stringResource(R.string.condition_near_mint)
+        CardCondition.EXCELLENT -> stringResource(R.string.condition_excellent)
+        CardCondition.GOOD -> stringResource(R.string.condition_good)
+        CardCondition.PLAYED -> stringResource(R.string.condition_played)
+        CardCondition.POOR -> stringResource(R.string.condition_poor)
+        null -> condition
     }
 }
