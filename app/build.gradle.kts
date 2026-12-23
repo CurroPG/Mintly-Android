@@ -27,10 +27,6 @@ android {
         release {
             buildConfigField("String", "BASE_URL", "\"https://mintly-backend-4gqe.onrender.com/\"")
             signingConfig = signingConfigs.getByName("debug")
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
         }
     }
     compileOptions {
