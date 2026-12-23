@@ -15,19 +15,18 @@ android {
     defaultConfig {
         applicationId = "com.example.mintly_kotlin"
         minSdk = 35
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:3000/\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
     buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:3000/\"")
+        }
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            buildConfigField("String", "BASE_URL", "\"https://mintly-backend-4gqe.onrender.com/\"")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
