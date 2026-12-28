@@ -1,12 +1,11 @@
 package com.example.mintly_kotlin.features.camera
 
-import android.content.ContentValues
 import android.content.Context
-import android.provider.MediaStore
 import android.widget.Toast
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.ImageProxy
 import androidx.camera.view.LifecycleCameraController
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Box
@@ -27,14 +26,20 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.mintly_kotlin.R
 import com.example.mintly_kotlin.core.ui.components.MintlyTopBar
+import androidx.camera.core.ExperimentalGetImage
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import androidx.annotation.OptIn
 
 @Composable
-fun CameraScreen(onBack: () -> Unit) {
+fun CameraScreen(onBack: () -> Unit, onResult: (ScanResult) -> Unit = {}) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val cameraController = remember {
         LifecycleCameraController(context).apply {
             cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
+            imageCaptureMode = ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
         }
     }
 
@@ -58,7 +63,7 @@ fun CameraScreen(onBack: () -> Unit) {
                 }
             )
             Button(
-                onClick = { takePhoto(context, cameraController) },
+                onClick = { takePhoto(context, cameraController, onResult) },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(24.dp)
@@ -69,24 +74,39 @@ fun CameraScreen(onBack: () -> Unit) {
     }
 }
 
-private fun takePhoto(context: Context, cameraController: LifecycleCameraController) {
-    val contentValues = ContentValues().apply {
-        put(MediaStore.MediaColumns.DISPLAY_NAME, "mintly_${System.currentTimeMillis()}")
-        put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
-        put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Mintly")
-    }
-    val outputOptions = ImageCapture.OutputFileOptions.Builder(
-        context.contentResolver,
-        MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-        contentValues
-    ).build()
-
+@OptIn(ExperimentalGetImage::class)
+private fun takePhoto(
+    context: Context,
+    cameraController: LifecycleCameraController,
+    onResult: (ScanResult) -> Unit
+) {
     cameraController.takePicture(
-        outputOptions,
         ContextCompat.getMainExecutor(context),
-        object : ImageCapture.OnImageSavedCallback {
-            override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                Toast.makeText(context, R.string.photo_saved, Toast.LENGTH_SHORT).show()
+        object : ImageCapture.OnImageCapturedCallback() {
+            override fun onCaptureSuccess(image: ImageProxy) {
+                val mediaImage = image.image
+                if (mediaImage == null) {
+                    Toast.makeText(context, R.string.photo_error, Toast.LENGTH_SHORT).show()
+                    image.close()
+                    return
+                }
+                val inputImage = InputImage.fromMediaImage(
+                    mediaImage,
+                    image.imageInfo.rotationDegrees
+                )
+                TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+                    .process(inputImage)
+                    .addOnSuccessListener { text ->
+                        val result = CardTextParser.parse(text.text)
+                        Toast.makeText(context, result.toString(), Toast.LENGTH_LONG).show()
+                        onResult(result)
+                    }
+                    .addOnFailureListener {
+                        Toast.makeText(context, R.string.photo_error, Toast.LENGTH_SHORT).show()
+                    }
+                    .addOnCompleteListener {
+                        image.close()
+                    }
             }
 
             override fun onError(exception: ImageCaptureException) {
