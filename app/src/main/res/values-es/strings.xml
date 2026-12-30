@@ -106,4 +106,9 @@
     <string name="condition_poor">Mala</string>
     <string name="add_one">Añadir una</string>
     <string name="remove_one">Quitar una</string>
+
+    <!-- Share -->
+    <string name="share">Compartir</string>
+    <string name="share_card_title">Compartir carta</string>
+    <string name="share_card_message">¡Mira mi %1$s! Rareza: %2$s. Precio de mercado: %3$s</string>
 </resources>

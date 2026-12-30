@@ -105,4 +105,9 @@
     <string name="condition_poor">Poor</string>
     <string name="add_one">Add one</string>
     <string name="remove_one">Remove one</string>
+
+    <!-- Share -->
+    <string name="share">Share</string>
+    <string name="share_card_title">Share card</string>
+    <string name="share_card_message">Check out my %1$s! Rarity: %2$s. Market price: %3$s</string>
 </resources>
