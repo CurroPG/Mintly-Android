@@ -40,6 +40,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import com.example.mintly_kotlin.data.CardCondition
 import com.example.mintly_kotlin.data.CollectionItem
+import android.content.Context
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun CollectionScreen(
@@ -47,6 +51,7 @@ fun CollectionScreen(
     viewModel: CollectionViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     Scaffold(
         topBar = {
@@ -131,7 +136,8 @@ fun CollectionScreen(
                         onLess = { viewModel.changeQuantity(item, -1) },
                         onMore = { viewModel.changeQuantity(item, 1) },
                         onCondition = { viewModel.changeCondition(item) },
-                        onRemove = { viewModel.removeItem(item) }
+                        onRemove = { viewModel.removeItem(item) },
+                        onShare = { shareCard(context, item) }
                     )
                 }
             }
@@ -145,7 +151,8 @@ private fun CollectionItemControls(
     onLess: () -> Unit,
     onMore: () -> Unit,
     onCondition: () -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
+    onShare: () -> Unit
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -173,6 +180,9 @@ private fun CollectionItemControls(
                 Text(stringResource(R.string.remove))
             }
         }
+        TextButton(onClick = onShare) {
+            Text(stringResource(R.string.share))
+        }
     }
 }
 
@@ -187,4 +197,21 @@ private fun conditionLabel(condition: String): String {
         CardCondition.POOR -> stringResource(R.string.condition_poor)
         null -> condition
     }
+}
+
+private fun shareCard(context: Context, item: CollectionItem) {
+    val price = item.card.price?.toEuros() ?: context.getString(R.string.no_price)
+    val message = context.getString(
+        R.string.share_card_message,
+        item.card.name,
+        item.card.rarity,
+        price
+    )
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, message)
+    }
+    context.startActivity(
+        Intent.createChooser(intent, context.getString(R.string.share_card_title))
+    )
 }
